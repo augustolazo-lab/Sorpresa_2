@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Allison, ¿quieres ser mi San Valentín?</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    /* Fondo con los ositos */
+    /* Fondo con los ositos repetidos */
+    background-image: url("https://bubuydudu.es/wp-content/uploads/2025/10/bubududu.jpg");
+    background-repeat: repeat;
+    background-size: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    color: #333;
+    overflow: hidden;
+  }
+  .card {
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    max-width: 500px;
+    position: relative;
+  }
+  h1 { font-size: 2em; }
+  p { font-size: 1.2em; }
+  button {
+    margin: 15px;
+    padding: 12px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+  }
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  }
+  .yes { background-color: #ff6b81; color: white; }
+  .no { background-color: #ddd; position: absolute; }
+  #respuesta {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.3em;
+    color: #ff4d6d;
+  }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>Allison Palencia 💖</h1>
+    <p>Quería preguntarte algo especial...</p>
+    <h2>¿Quieres ser mi San Valentín? 🌹</h2>
+
+    <button class="yes" onclick="responderSi()">Sí</button>
+    <button class="no" id="noBtn" onmouseover="moverBoton()">No</button>
+
+    <div id="respuesta"></div>
+  </div>
+
+<script>
+function responderSi() {
+  document.getElementById("respuesta").textContent = "¡Yeihhh, Bubu está feliz! ❤️";
+}
+
+function moverBoton() {
+  const boton = document.getElementById("noBtn");
+  const card = document.getElementById("card");
+
+  const maxX = card.clientWidth - boton.offsetWidth;
+  const maxY = card.clientHeight - boton.offsetHeight;
+
+  const randomX = Math.random() * maxX;
+  const randomY = Math.random() * maxY;
+
+  boton.style.left = randomX + "px";
+  boton.style.top = randomY + "px";
+}
+</script>
+</body>
+</html>
